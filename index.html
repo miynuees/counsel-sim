@@ -77,6 +77,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .flip.flipped .flip-in{transform:rotateY(180deg)}
 .face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;overflow:hidden}
 .face.back{transform:rotateY(180deg)}
+.flip:not(.flipped) .face.back,.flip.flipped .face.front{pointer-events:none}
 .ccard{background:var(--card);border:1px solid var(--line)}
 .ctop{padding:22px 24px;color:#1b2a47;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
 .ctop svg{width:64px;height:64px;background:#ffffff8c;border-radius:18px;padding:10px}
