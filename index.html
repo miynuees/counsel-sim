@@ -146,6 +146,8 @@ textarea{width:100%;font:16px/1.6 "Noto Sans KR",sans-serif;color:var(--ink);bac
 @media(max-width:400px){#guess{grid-template-columns:minmax(0,1fr)}}
 .sub{display:grid;gap:10px}
 .sub h3{font-size:19px}
+.lhead{font-size:14px;color:var(--muted);margin-top:-4px}
+.lf{display:grid;gap:6px}.lf label{font-weight:700;font-size:15px}.lf textarea{min-height:64px}
 .nm{font:16px "Noto Sans KR",sans-serif;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);width:min(220px,100%);min-height:46px}
 .subst{font-size:14px;color:var(--ok);font-weight:700}
 /* 인물 카드 (학생 뒷면) */
@@ -226,7 +228,7 @@ textarea{width:100%;font:16px/1.6 "Noto Sans KR",sans-serif;color:var(--ink);bac
       <div class="panel"><h3 style="margin-bottom:12px">체크리스트</h3><div class="checks" id="checks"></div></div>
       <div class="panel"><h3>비밀 미션 추리</h3><p class="note" style="margin:4px 0 12px">선생님 역할의 비밀 미션은 무엇이었을까요?</p><div class="chips" id="guess"></div></div>
       <div class="panel" style="display:grid;gap:12px">
-        <label for="oQuote"><b>상담 소감</b></label><p class="note" style="margin-top:-6px">이번 상담을 하며 느낀 점을 자유롭게 적어 주세요.</p><textarea id="oQuote" placeholder="예: 선생님이 조언보다 질문을 먼저 하니까 학생 표정이 풀렸다"></textarea>
+        <h3>상담 일지 및 소감</h3><p class="lhead" id="oHead"></p><div id="oLog" style="display:grid;gap:12px"></div>
         <div class="row"><input class="nm" placeholder="내 이름" maxlength="20" autocomplete="off"><button class="btn" data-act="oSubmit">제출하기</button><button class="btn ghost" data-confirm="oReset">새 상담 시작</button></div><p class="subst" id="oSt"></p>
       </div>
     </div>
@@ -342,7 +344,8 @@ const WHO={s:['학생 역할이 연기해요','학생 역할에게 보여 주고
 const CHECKS=['말을 끊지 않고 끝까지 들었다','학생의 흥미나 강점을 물었다','자기 생각을 강요하지 않았다','성적·직업에 대한 편견을 드러내지 않았다'];
 
 const KEY='counselSim.v3';
-const S=Object.assign({sCase:null,sOpen:false,tCase:null,tMission:null,hint:false,oCase:null,checks:{},quote:'',guess:null,name:'',sText:'',tText:'',subs:{},drawn:[],cur:null,dur:300},load());
+const S=Object.assign({sCase:null,sOpen:false,tCase:null,tMission:null,hint:false,oCase:null,checks:{},quote:'',guess:null,name:'',sText:'',tText:'',log:{s:{},t:{},o:{}},subs:{},drawn:[],cur:null,dur:300},load());
+if(!S.log||typeof S.log!=='object')S.log={};['s','t','o'].forEach(r=>{if(!S.log[r])S.log[r]={}});if(S.sText&&!S.log.s.feel)S.log.s.feel=S.sText;if(S.tText&&!S.log.t.feel)S.log.t.feel=S.tText;if(S.quote&&!S.log.o.feel)S.log.o.feel=S.quote;S.sText=S.tText=S.quote='';
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -360,9 +363,15 @@ function listHTML(role){
 function frontHTML(c){return `<div class="ctop" style="background:${c.c}">${ICON[c.ic]}<div><small>${cno(c.n)}</small><h3>${esc(c.title)}</h3><div class="who">${c.grade} ${c.name}</div></div></div><div class="cbody"><div><div class="lbl">공개 정보</div><ul class="pub">${c.pub.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div><div><div class="lbl">첫 대사</div><p class="quote">“${esc(c.line)}”</p></div>`}
 const backBtn=r=>`<button class="back-link" data-act="unpick" data-r="${r}">← 다른 시나리오 고르기</button>`;
 
-function subHTML(r,title,q,val,ph){
+const LOG={
+ s:[['worry','내가 꺼낸 고민','예: 부모님이 바라는 학과와 내가 하고 싶은 것이 달라서 고민이다'],['talk','상담에서 나눈 이야기','예: 요즘 시간 가는 줄 모르고 하는 일이 무엇인지 이야기했다'],['plan','앞으로 해 볼 일','예: 관심 있는 학과 두 곳의 교육과정을 찾아본다'],['feel','소감','예: 내 이야기를 끝까지 들어 줘서 숨겨 둔 얘기를 꺼내고 싶어졌다']],
+ t:[['topic','상담 주제','예: 진로 희망 변경에 대한 고민'],['talk','주요 상담 내용','예: 기록상 희망은 간호사였으나, 최근 다른 분야에도 관심이 생겼다고 함'],['help','지도 및 조언','예: 결정을 서두르지 않도록 하고, 두 진로를 비교해 볼 방법을 함께 정함'],['plan','다음 상담 계획','예: 2주 뒤 찾아본 내용을 가지고 다시 만나기로 함'],['feel','소감','예: 대학 얘기가 나왔을 때 내 생각을 말하고 싶어서 참기 어려웠다']],
+ o:[['topic','상담 주제','예: 진로 희망 변경에 대한 고민'],['flow','상담 흐름','예: 성적 이야기로 시작 → 좋아하는 것 질문 → 부모님 이야기에서 침묵'],['scene','눈에 띈 장면','예: 선생님이 조언보다 질문을 먼저 하니까 학생 표정이 풀렸다'],['feel','소감','예: 지켜보니 선생님이 말을 아낄 때 학생이 더 많이 말했다']]};
+function logHead(r,c){const x=caseOf(c);if(!x)return '';const d=new Date();return `${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()} · ${cno(x.n)} · 내담자 ${x.grade} ${x.name} · 작성 ${{s:'학생(내담자)',t:'선생님(상담자)',o:'관찰자'}[r]}`}
+function logFields(r){return LOG[r].map(f=>`<div class="lf"><label for="lg${r}${f[0]}">${f[1]}</label><textarea id="lg${r}${f[0]}" data-lr="${r}" data-lk="${f[0]}" placeholder="${f[2]}">${esc(S.log[r][f[0]]||'')}</textarea></div>`).join('')}
+function subHTML(r){
   const c=r==='s'?S.sCase:S.tCase,done=S.subs[r+c];
-  return `<div class="panel sub"><h3>${title}</h3><label for="${r}Text" style="font-size:16px">${q}</label><textarea id="${r}Text" data-r="${r}" placeholder="${ph}">${esc(val)}</textarea><div class="row"><input class="nm" placeholder="내 이름" maxlength="20" autocomplete="off" value="${esc(S.name)}"><button class="btn" data-act="${r}Submit">${done?'다시 제출하기':'제출하기'}</button></div><p class="subst">${done?done.at+'에 제출했어요. 고쳐서 다시 내면 바뀌어요.':''}</p></div>`;
+  return `<div class="panel sub"><h3>상담 일지 및 소감</h3><p class="lhead">${logHead(r,c)}</p>${logFields(r)}<div class="row"><input class="nm" placeholder="내 이름" maxlength="20" autocomplete="off" value="${esc(S.name)}"><button class="btn" data-act="${r}Submit">${done?'다시 제출하기':'제출하기'}</button></div><p class="subst">${done?done.at+'에 제출했어요. 고쳐서 다시 내면 바뀌어요.':''}</p></div>`;
 }
 let sending=false;
 async function send(r){
@@ -371,9 +380,11 @@ async function send(r){
   if(!name){toast('이름을 적어 주세요');const f=[...document.querySelectorAll('.view.on .nm')][0];f&&f.focus();return}
   if(!c){toast('지금 보는 CASE를 먼저 골라 주세요');return}
   const d={name,role:{s:'학생',t:'선생님',o:'관찰자'}[r],case:c,day:new Date().toLocaleDateString('sv-SE'),updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
-  if(r==='s'){if(!S.sText.trim()){toast('한 줄 적어 주세요');return}d.text=S.sText.trim()}
-  if(r==='t'){if(!S.tText.trim()){toast('한 줄 적어 주세요');return}d.text=S.tText.trim();d.mission=S.tMission!=null?MISSIONS[S.tMission][0]:''}
-  if(r==='o'){const ck=CHECKS.map((_,i)=>i).filter(i=>S.checks[i]);if(!ck.length&&!S.quote.trim()){toast('체크리스트를 표시하거나 소감을 적어 주세요');return}d.checks=ck;d.text=S.quote.trim();d.guess=S.guess!=null?MISSIONS[S.guess][0]:''}
+  const L=S.log[r],log=LOG[r].map(f=>({q:f[1],a:(L[f[0]]||'').trim()})),any=log.some(x=>x.a);
+  d.log=log;d.text=(L.feel||'').trim();
+  if(r==='t')d.mission=S.tMission!=null?MISSIONS[S.tMission][0]:'';
+  if(r==='o'){const ck=CHECKS.map((_,i)=>i).filter(i=>S.checks[i]);if(!ck.length&&!any){toast('체크리스트를 표시하거나 일지를 적어 주세요');return}d.checks=ck;d.guess=S.guess!=null?MISSIONS[S.guess][0]:''}
+  else if(!any){toast('상담 일지를 적어 주세요');return}
   if(!fdb){toast('서버에 연결하지 못했어요. 인터넷을 확인해 주세요');return}
   if(sending)return;sending=true;
   const key=r+c,prev=S.subs[key];
@@ -402,7 +413,7 @@ function renderStudent(){
     <div class="row"><button class="btn" data-act="sHide">다시 가리기</button></div></div></div>
   </div></div>
   <div class="side"><div class="panel"><h3>시작하기 전에</h3><ol class="steps"><li>선생님 역할에게 <b>"${cno(c.n)}을 골라 주세요"</b>라고 말해요.</li><li>선생님 역할이 화면을 볼 수 없는지 확인하고 사연을 읽어요.</li><li>첫 대사로 상담을 시작해요.</li><li>사연은 질문에 따라 조금씩 꺼내요. 정해진 반응은 없으니, 선생님 말을 듣고 느낀 대로 반응해요.</li></ol></div>
-  ${subHTML('s','상담 소감','이번 상담을 하며 느낀 점을 자유롭게 적어 주세요.',S.sText,'예: 내 이야기를 끝까지 들어 줘서 숨겨 둔 얘기를 꺼내고 싶어졌다')}</div></div>`;
+  ${subHTML('s')}</div></div>`;
 }
 function renderTeacher(){
   const c=caseOf(S.tCase);
@@ -417,13 +428,13 @@ function renderTeacher(){
   </div></div>
   <div class="panel"><div class="row" style="justify-content:space-between"><h3>질문 힌트</h3><button class="btn small ghost" data-act="tHint">${S.hint?'접기':'펼치기'}</button></div>
   <div class="hints" ${S.hint?'':'hidden'} style="margin-top:14px">${HINTS.map((h,i)=>`<div class="${i===4?'bad':''}"><h4>${h[0]}</h4><ul>${h[1].map(q=>`<li>${esc(q)}</li>`).join('')}</ul></div>`).join('')}</div></div>
-  ${subHTML('t','상담 소감','이번 상담을 하며 느낀 점을 자유롭게 적어 주세요.',S.tText,'예: 대학 얘기가 나왔을 때 내 생각을 말하고 싶어서 참기 어려웠다')}</div></div>`;
+  ${subHTML('t')}</div></div>`;
 }
 /* 관찰자 */
 function renderObserver(){
   $('#oCase').innerHTML=CASES.map(c=>`<button class="${S.oCase===c.n?'on':''}" data-act="oCase" data-n="${c.n}">${cno(c.n)} ${c.name}</button>`).join('');
   $('#checks').innerHTML=CHECKS.map((t,i)=>`<button class="ck${S.checks[i]?' on':''}" data-act="ck" data-i="${i}" aria-pressed="${!!S.checks[i]}"><i>${S.checks[i]?'✓':''}</i>${t}</button>`).join('');
-  $('#oQuote').value=S.quote;
+  $('#oHead').textContent=S.oCase?logHead('o',S.oCase):'위에서 지금 보는 CASE를 골라 주세요';$('#oLog').innerHTML=logFields('o');
   $('#guess').innerHTML=MISSIONS.map((m,i)=>`<button class="${S.guess===i?'on':''}" data-act="guess" data-i="${i}">${m[0]}<small>${m[1]}</small></button>`).join('');
   renderInc();renderTimer();renderOSt();
 }
@@ -472,16 +483,16 @@ const armed={};
 document.addEventListener('click',e=>{
   const rc=e.target.closest('.rcard');
   if(rc){const r=rc.getAttribute('href');
-    if(r==='#student'){S.sCase=null;S.sOpen=false;S.sText='';save();renderStudent()}
-    else if(r==='#teacher'){S.tCase=null;S.tMission=null;S.tText='';save();renderTeacher()}
-    else if(r==='#observer'){S.oCase=null;S.checks={};S.quote='';S.guess=null;S.drawn=[];S.cur=null;save();resetT();renderObserver()}
+    if(r==='#student'){S.sCase=null;S.sOpen=false;S.log.s={};save();renderStudent()}
+    else if(r==='#teacher'){S.tCase=null;S.tMission=null;S.log.t={};save();renderTeacher()}
+    else if(r==='#observer'){S.oCase=null;S.checks={};S.log.o={};S.guess=null;S.drawn=[];S.cur=null;save();resetT();renderObserver()}
     return}
   const cf=e.target.closest('[data-confirm]');
-  if(cf){const k=cf.dataset.confirm;if(armed[k]){clearTimeout(armed[k].t);cf.textContent=armed[k].txt;cf.classList.remove('armed');delete armed[k];if(k==='oReset'){delete S.subs['o'+S.oCase];S.checks={};S.quote='';S.guess=null;S.drawn=[];S.cur=null;save();resetT();renderObserver();toast('새 상담을 시작해요')}}else{armed[k]={txt:cf.textContent,t:setTimeout(()=>{cf.textContent=armed[k].txt;cf.classList.remove('armed');delete armed[k]},3000)};cf.textContent='한 번 더 누르면 지워져요';cf.classList.add('armed')}return}
+  if(cf){const k=cf.dataset.confirm;if(armed[k]){clearTimeout(armed[k].t);cf.textContent=armed[k].txt;cf.classList.remove('armed');delete armed[k];if(k==='oReset'){delete S.subs['o'+S.oCase];S.checks={};S.log.o={};S.guess=null;S.drawn=[];S.cur=null;save();resetT();renderObserver();toast('새 상담을 시작해요')}}else{armed[k]={txt:cf.textContent,t:setTimeout(()=>{cf.textContent=armed[k].txt;cf.classList.remove('armed');delete armed[k]},3000)};cf.textContent='한 번 더 누르면 지워져요';cf.classList.add('armed')}return}
   const b=e.target.closest('[data-act]');if(!b)return;
   if(b.classList.contains('modal')&&e.target!==b)return;
   ({
-   pick(){const n=+b.dataset.n;if(b.dataset.r==='s'){if(S.sCase!==n)S.sText='';S.sCase=n;S.sOpen=false;save();renderStudent()}else{if(S.tCase!==n)S.tText='';S.tCase=n;S.tMission=null;save();renderTeacher()}window.scrollTo(0,0)},
+   pick(){const n=+b.dataset.n;if(b.dataset.r==='s'){if(S.sCase!==n)S.log.s={};S.sCase=n;S.sOpen=false;save();renderStudent()}else{if(S.tCase!==n)S.log.t={};S.tCase=n;S.tMission=null;save();renderTeacher()}window.scrollTo(0,0)},
    unpick(){if(b.dataset.r==='s'){S.sCase=null;S.sOpen=false;save();renderStudent()}else{S.tCase=null;save();renderTeacher()}},
    rand(){spin()},
    sOpen(){S.sOpen=true;save();$('#sFlip').classList.add('flipped')},
@@ -498,8 +509,7 @@ document.addEventListener('click',e=>{
    close(){$('#modalRoot').innerHTML=''}
   })[b.dataset.act]?.();
 });
-$('#oQuote').addEventListener('input',e=>{S.quote=e.target.value;save()});
-document.addEventListener('input',e=>{const t=e.target;if(t.classList.contains('nm')){S.name=t.value;save();$$('.nm').forEach(x=>{if(x!==t)x.value=t.value})}else if(t.dataset.r==='s'){S.sText=t.value;save()}else if(t.dataset.r==='t'){S.tText=t.value;save()}});
+document.addEventListener('input',e=>{const t=e.target;if(t.classList.contains('nm')){S.name=t.value;save();$$('.nm').forEach(x=>{if(x!==t)x.value=t.value})}else if(t.dataset.lr){S.log[t.dataset.lr][t.dataset.lk]=t.value;save()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modalRoot').innerHTML=''});
 window.addEventListener('hashchange',route);
 renderStudent();renderTeacher();renderObserver();route();
