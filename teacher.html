@@ -73,7 +73,7 @@ select{min-height:44px;padding:6px 12px;border-radius:12px;border:1.5px solid va
 <script>
 {
 const CASES=[[1,'꿈이 없는 게 죄인가요?','고1 김민준','#cdebdc'],[2,'전교 1등의 비밀','고2 이서연','#ddd5f3'],[3,'저 자퇴하고 유튜버 할래요!','고1 박도윤','#fbd9c4'],[4,'AI 때문에 제 꿈이 사라진대요.','중3 최하은','#cfe3f6'],[5,'대학 안 가면 실패한 인생인가요?','고2 정우진','#f7e7b0'],[6,'저는 선생님이 될 자격이 없나 봐요.','고3 한지민','#f6d0dc']];
-const CHECKS=['말을 끊지 않고 끝까지 들었다','학생의 감정을 말로 돌려주었다','열린 질문을 했다','학생의 흥미나 강점을 물었다','자기 생각을 강요하지 않았다','성적·직업에 대한 편견을 드러내지 않았다','학생이 스스로 방법을 생각하게 했다','다음에 해 볼 일을 함께 정했다'];
+const CHECKS=['말을 끊지 않고 끝까지 들었다','학생의 흥미나 강점을 물었다','자기 생각을 강요하지 않았다','성적·직업에 대한 편견을 드러내지 않았다'];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
