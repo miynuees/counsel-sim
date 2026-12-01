@@ -155,23 +155,6 @@ textarea{width:100%;font:16px/1.6 "Noto Sans KR",sans-serif;color:var(--ink);bac
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips button{min-height:42px;padding:6px 14px;border-radius:12px;background:var(--soft);font-weight:700;font-size:15px}
 .chips button.on{background:#fdf3d4;color:#1b2a47;box-shadow:inset 0 0 0 2px var(--gold)}
-.reflink{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 26px;text-decoration:none;color:var(--ink);transition:border-color .2s}
-.reflink:hover{border-color:var(--ink)}
-.reflink h3{font-size:22px}
-.reflink p{color:var(--muted);font-size:16px;margin-top:4px}
-.modal .box.fb{max-width:620px;max-height:90vh;overflow:auto;text-align:left;padding:0;gap:0}
-.fb .fbh{background:var(--navy);color:#f5efe3;padding:24px 26px}
-.fb .fbh h2{font-size:30px}
-.fb .fbb{padding:22px 26px;display:grid;gap:18px}
-.fb ul{margin:0;padding-left:20px}
-.fb .guess{background:#fdf3d4;color:#1b2a47;border-radius:14px;padding:14px 16px}
-.rq{display:grid;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
-.rq label{font-family:"IBM Plex Sans KR",sans-serif;font-weight:600;font-size:19px}
-.rq .mine{font-size:15px;background:#cdebdc;color:#1b2a47;border-radius:12px;padding:10px 14px}
-.submit{display:grid;gap:12px;background:var(--navy);color:#f5efe3;border-radius:20px;padding:22px 24px;margin-top:18px}
-.submit h3{font-size:22px}
-.submit input{font:16px "Noto Sans KR",sans-serif;padding:12px 14px;border-radius:12px;border:0;width:min(320px,100%);color:#1b2a47;background:#fffdf8}
-.submit .st{font-size:15px;color:#cdd6ea}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--navy);color:#f5efe3;padding:12px 20px;border-radius:12px;font-weight:700;z-index:60;font-size:16px}
 @media(max-width:900px){.roles{grid-template-columns:minmax(0,1fr)}.rcard{min-height:0;display:grid;grid-template-columns:120px minmax(0,1fr);column-gap:20px;align-items:center}.rcard .art{grid-row:1/4;height:120px;margin:0}.rcard .art svg{width:88px;height:88px}.rcard h2{font-size:28px}.rcard .go{margin-top:0}.cases{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){body{font-size:16px}.rcard{grid-template-columns:88px minmax(0,1fr);padding:20px}.rcard .art{height:88px}.rcard .art svg{width:64px;height:64px}.case{min-height:180px;padding:18px}.case strong{font-size:18px}.oi{grid-template-columns:minmax(0,1fr)}.seg button{flex:1;padding:4px;font-size:13px}.otabs{width:100%}.otabs button{flex:1;padding:6px 8px}}
@@ -195,7 +178,6 @@ textarea{width:100%;font:16px/1.6 "Noto Sans KR",sans-serif;color:var(--ink);bac
     <a class="rcard" href="#teacher" style="background:#cfe3f6"><div class="art"><svg viewBox="0 0 120 120" fill="none" stroke="#1b2a47" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="54" cy="44" r="20"/><path d="M18 104c4-20 18-32 36-32s32 12 36 32"/><circle cx="94" cy="34" r="12" fill="#fff"/><path d="M103 43l9 9"/></svg></div><h2>선생님</h2><p>학생의 첫마디만 듣고 상담을 시작합니다. 비밀 미션도 하나 뽑아요.</p><span class="go">시나리오 고르기 →</span></a>
     <a class="rcard" href="#observer" style="background:#cdebdc"><div class="art"><svg viewBox="0 0 120 120" fill="none" stroke="#1b2a47" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="28" y="18" width="64" height="86" rx="8" fill="#fff"/><path d="M46 14h28v12H46z" fill="#cdebdc"/><path d="M40 46l6 6 10-12M40 70l6 6 10-12M64 48h16M64 72h16"/></svg></div><h2>관찰자</h2><p>상담을 지켜보며 기록하고, 타이머와 돌발 상황 카드를 맡아요.</p><span class="go">관찰 시작하기 →</span></a>
   </div>
-  <a class="reflink" href="#reflect"><div><h3>활동을 마쳤다면</h3><p>세 역할을 모두 해 본 뒤, 다섯 가지 질문으로 돌아보세요.</p></div><span class="btn">성찰 쓰기 →</span></a>
 </div></section>
 
 <section class="view band" id="v-student"><div class="wrap" id="sWrap"></div></section>
@@ -227,24 +209,11 @@ textarea{width:100%;font:16px/1.6 "Noto Sans KR",sans-serif;color:var(--ink);bac
     <div class="row" style="justify-content:center"><button class="btn coral" data-act="draw">카드 뽑기</button><button class="btn ghost" data-act="shuffle">덱 다시 섞기</button></div>
     <p class="note ileft" style="text-align:center"></p></div></div>
 </div></section>
-<section class="view band" id="v-reflect"><div class="wrap" style="max-width:860px">
-  <div class="head" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px"><div><h2>활동 후 성찰</h2><p class="lead">쓰는 동안 이 기기에 자동으로 저장돼요.</p></div>
-  <div class="row"><button class="btn" data-act="rCopy">전체 복사</button><button class="btn ghost" data-confirm="rClear">모두 지우기</button></div></div>
-  <div style="display:grid;gap:14px" id="rList"></div>
-  <div class="submit"><h3>선생님께 제출하기</h3><p style="color:#cdd6ea;font-size:15px">제출한 뒤에도 고쳐서 다시 내면 새 글로 바뀌어요.</p>
-    <div class="row"><input id="rName" maxlength="20" placeholder="이름 또는 닉네임" autocomplete="off"><button class="btn" style="background:#f5efe3;color:#1f3263" data-act="rSubmit" id="rSubmitBtn">제출하기</button></div>
-    <p class="st" id="rStatus"></p></div>
-  <textarea id="rFallback" hidden readonly style="margin-top:14px;min-height:220px"></textarea>
-</div></section>
 </main>
 <div id="modalRoot"></div>
 
-<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
 <script>
 {
-let fdb=null;
-try{firebase.initializeApp({apiKey:"AIzaSyBtSooSc-eg4zMHQ_QF-ErmYJmtaYT1Fkg",authDomain:"limi-88231.firebaseapp.com",projectId:"limi-88231",messagingSenderId:"361025367626",appId:"1:361025367626:web:19d4e19d54558d4a79c0b3"});fdb=firebase.firestore()}catch(e){}
 const ICON={
 game:'<svg viewBox="0 0 48 48" fill="none" stroke="#1b2a47" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 16h20a9 9 0 0 1 8.6 11.6l-2 6.5a4.5 4.5 0 0 1-7.8 1.5L29 31H19l-3.8 4.6a4.5 4.5 0 0 1-7.8-1.5l-2-6.5A9 9 0 0 1 14 16z"/><path d="M15 21v6M12 24h6"/><circle cx="32" cy="22" r="1.5" fill="#1b2a47"/><circle cx="36" cy="26" r="1.5" fill="#1b2a47"/></svg>',
 pen:'<svg viewBox="0 0 48 48" fill="none" stroke="#1b2a47" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10c6-2 12-1 18 3 6-4 12-5 18-3v28c-6-2-12-1-18 3-6-4-12-5-18-3z"/><path d="M24 13v28"/><path d="M11 19h7M11 25h7M30 19h7"/></svg>',
@@ -310,9 +279,8 @@ const OBS=[['학생의 말을 중간에 끊지 않았다.',0],['학생의 감정
 const COMPS=['경청과 공감','질문과 탐색','존중과 중립','자기결정 지원'];
 const OV={yes:'관찰됨',part:'일부 관찰됨',no:'관찰되지 않음',na:'해당 없음'};
 
-const REFL=['학생 역할을 할 때, 마음이 열린 선생님의 말은 무엇이었나요?','선생님 역할을 할 때, 가장 어려웠던 순간은 언제였나요?','관찰자 역할을 할 때, 따라 하고 싶었던 말이나 행동은 무엇이었나요?','진로 문제를 대신 해결해 주는 것과 학생이 스스로 찾도록 돕는 것은 어떻게 다른가요?','앞으로 내가 길러야 할 교사의 역량 한 가지와, 그 이유는 무엇인가요?'];
 const KEY='counselSim.v2';
-const S=Object.assign({sCase:null,sOpen:false,tCase:null,tMission:null,hint:false,marks:{},quote:'',improve:'',guess:null,drawn:[],cur:null,dur:300,otab:'rec',refl:['','','','',''],myQuotes:[],rName:'',rDoc:null,rAt:null},load());
+const S=Object.assign({sCase:null,sOpen:false,tCase:null,tMission:null,hint:false,marks:{},quote:'',improve:'',guess:null,drawn:[],cur:null,dur:300,otab:'rec'},load());
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -377,32 +345,6 @@ function showFb(){
    <div class="guess"><div class="lbl" style="color:#8a6a1c">관찰자의 비밀 미션 추리</div><p style="font-family:'IBM Plex Sans KR',sans-serif;font-weight:700;font-size:24px">${g?esc(g[0]):'추리하지 않음'}</p>${g?`<p style="font-size:15px">${esc(g[1])}</p><p style="font-size:15px;margin-top:8px">선생님 역할은 자기 미션을 공개해 보세요. 맞았나요?</p>`:''}</div>
    <div class="row" style="justify-content:flex-end"><button class="btn" data-act="close">닫기</button></div></div></div></div>`;
 }
-function renderReflect(){
-  $('#rList').innerHTML=REFL.map((q,i)=>`<div class="rq"><label for="r${i}">${i+1}. ${q}</label>${i===2&&S.myQuotes.length?`<div class="mine">내가 관찰하며 적은 말 · ${S.myQuotes.map(x=>'“'+esc(x)+'”').join(', ')}</div>`:''}<textarea id="r${i}" data-i="${i}" placeholder="떠오르는 장면이나 말을 그대로 적어도 좋아요."></textarea></div>`).join('');
-  REFL.forEach((_,i)=>$('#r'+i).value=S.refl[i]||'');
-  $('#rName').value=S.rName||'';
-  $('#rStatus').textContent=S.rAt?`${S.rAt}에 제출했어요.`:'';
-  $('#rSubmitBtn').textContent=S.rDoc?'다시 제출하기':'제출하기';
-}
-let sending=false;
-async function submitRefl(){
-  const name=$('#rName').value.trim();
-  if(!name){toast('이름이나 닉네임을 적어 주세요');$('#rName').focus();return}
-  if(!S.refl.some(x=>x.trim())){toast('한 칸 이상 적어 주세요');return}
-  if(!fdb){toast('서버에 연결하지 못했어요. 인터넷을 확인해 주세요');return}
-  if(sending)return;sending=true;$('#rStatus').textContent='보내는 중...';
-  const data={name,answers:S.refl.map(x=>x.trim()),quotes:S.myQuotes,updatedAt:firebase.firestore.FieldValue.serverTimestamp(),day:new Date().toLocaleDateString('sv-SE')};
-  try{
-    if(S.rDoc){await fdb.collection('counselSimReflect').doc(S.rDoc).set(data,{merge:true})}
-    else{data.createdAt=firebase.firestore.FieldValue.serverTimestamp();const ref=await fdb.collection('counselSimReflect').add(data);S.rDoc=ref.id}
-    S.rName=name;S.rAt=new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'});save();renderReflect();toast('제출했어요')
-  }catch(e){$('#rStatus').textContent='제출하지 못했어요. 잠시 뒤 다시 눌러 주세요.'}
-  sending=false;
-}
-async function copyRefl(){
-  const text=`[활동 후 성찰] 선생님, 잠깐 상담 가능하세요?\n${new Date().toLocaleDateString('ko-KR')}\n\n`+REFL.map((q,i)=>`${i+1}. ${q}\n${S.refl[i]||'(작성하지 않음)'}`).join('\n\n');
-  try{await navigator.clipboard.writeText(text);toast('복사했어요')}catch(e){const f=$('#rFallback');f.hidden=false;f.value=text;f.focus();f.select();toast('아래 글을 직접 선택해 복사해 주세요')}
-}
 function renderViz(){
   $('#viz').innerHTML=COMPS.map((name,k)=>{
     const its=OBS.map((o,i)=>[o,i]).filter(x=>x[0][1]===k).map(x=>S.marks[x[1]]);
@@ -451,13 +393,13 @@ function stopT(){T.run=false;clearInterval(T.iv);T.iv=null}
 function goT(){if(T.run){stopT();T.left=Math.max(0,(T.end-Date.now())/1000)}else{if(T.left<=0)resetT();T.end=Date.now()+T.left*1000;T.run=true;T.warned=T.left<=60;T.iv=setInterval(tick,250)}renderTimer()}
 function resetT(){stopT();T.left=S.dur;T.warned=false;renderTimer()}
 /* 화면 전환 */
-const VIEWS=['home','student','teacher','observer','reflect'];
+const VIEWS=['home','student','teacher','observer'];
 function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'home';$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));$('#homeBtn').hidden=v==='home';window.scrollTo(0,0)}
 function spin(){const cs=$$('#sWrap .case');let k=0;const steps=10+Math.floor(Math.random()*6);const iv=setInterval(()=>{const b=cs[k%6];b.classList.add('spin');setTimeout(()=>b.classList.remove('spin'),130);k++;if(k>steps){clearInterval(iv);setTimeout(()=>{S.sCase=+b.dataset.n;S.sOpen=false;save();renderStudent();window.scrollTo(0,0)},350)}},95)}
 const armed={};
 document.addEventListener('click',e=>{
   const cf=e.target.closest('[data-confirm]');
-  if(cf){const k=cf.dataset.confirm;if(armed[k]){clearTimeout(armed[k].t);cf.textContent=armed[k].txt;cf.classList.remove('armed');delete armed[k];if(k==='oReset'){if(S.quote.trim()&&!S.myQuotes.includes(S.quote.trim()))S.myQuotes.push(S.quote.trim());S.marks={};S.quote='';S.improve='';S.guess=null;save();renderObserver();renderReflect();toast('새 기록지를 열었어요')}if(k==='rClear'){S.refl=['','','','',''];S.rDoc=null;S.rAt=null;save();renderReflect();$('#rFallback').hidden=true}}else{armed[k]={txt:cf.textContent,t:setTimeout(()=>{cf.textContent=armed[k].txt;cf.classList.remove('armed');delete armed[k]},3000)};cf.textContent='한 번 더 누르면 지워져요';cf.classList.add('armed')}return}
+  if(cf){const k=cf.dataset.confirm;if(armed[k]){clearTimeout(armed[k].t);cf.textContent=armed[k].txt;cf.classList.remove('armed');delete armed[k];if(k==='oReset'){S.marks={};S.quote='';S.improve='';S.guess=null;save();renderObserver();toast('새 기록지를 열었어요')}}else{armed[k]={txt:cf.textContent,t:setTimeout(()=>{cf.textContent=armed[k].txt;cf.classList.remove('armed');delete armed[k]},3000)};cf.textContent='한 번 더 누르면 지워져요';cf.classList.add('armed')}return}
   const b=e.target.closest('[data-act]');if(!b)return;
   if(b.classList.contains('modal')&&e.target!==b)return;
   ({
@@ -474,19 +416,16 @@ document.addEventListener('click',e=>{
    preset(){if(T.run)return;S.dur=+b.dataset.m*60;save();resetT()},
    tgo(){goT()}, treset(){resetT()},
    guess(){const i=+b.dataset.i;S.guess=S.guess===i?null:i;save();$$('#guess button').forEach((x,j)=>x.classList.toggle('on',S.guess===j))},
-   showFb, rCopy(){copyRefl()}, rSubmit(){submitRefl()},
+   showFb,
    close(){$('#modalRoot').innerHTML=''},
    toRec(){$('#modalRoot').innerHTML='';S.otab='rec';save();renderObserver()}
   })[b.dataset.act]?.();
 });
 $('#oQuote').addEventListener('input',e=>{S.quote=e.target.value;save()});
 $('#oImprove').addEventListener('input',e=>{S.improve=e.target.value;save()});
-$('#rName').addEventListener('input',e=>{S.rName=e.target.value;save()});
-$('#rList').addEventListener('input',e=>{const i=e.target.dataset.i;if(i==null)return;S.refl[i]=e.target.value;save()});
-$('#oQuote').addEventListener('change',()=>{const q=S.quote.trim();if(q&&!S.myQuotes.includes(q)){S.myQuotes.push(q);save();renderReflect()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modalRoot').innerHTML=''});
 window.addEventListener('hashchange',route);
-renderStudent();renderTeacher();renderObserver();renderReflect();route();
+renderStudent();renderTeacher();renderObserver();route();
 }
 </script>
 </body></html>
