@@ -195,7 +195,7 @@ textarea{width:100%;font:16px/1.6 "Noto Sans KR",sans-serif;color:var(--ink);bac
       <div class="panel"><h3 style="margin-bottom:12px">본 장면</h3><div class="checks" id="checks"></div></div>
       <div class="panel"><h3>비밀 미션 추리</h3><p class="note" style="margin:4px 0 12px">선생님 역할의 비밀 미션은 무엇이었을까요?</p><div class="chips" id="guess"></div></div>
       <div class="panel" style="display:grid;gap:12px">
-        <label for="oQuote"><b>인상 깊었던 선생님의 말</b></label><textarea id="oQuote" placeholder="예: 그 영상 만들 때는 시간 가는 줄 몰랐겠네?"></textarea>
+        <label for="oQuote"><b>상담 소감</b></label><p class="note" style="margin-top:-6px">이번 상담을 하며 느낀 점을 자유롭게 적어 주세요.</p><textarea id="oQuote" placeholder="예: 선생님이 조언보다 질문을 먼저 하니까 학생 표정이 풀렸다"></textarea>
         <div class="row"><input class="nm" placeholder="내 이름" maxlength="20" autocomplete="off"><button class="btn" data-act="oSubmit">제출하기</button><button class="btn ghost" data-confirm="oReset">새 상담 시작</button></div><p class="subst" id="oSt"></p>
       </div>
     </div>
@@ -306,7 +306,7 @@ async function send(r){
   const d={name,role:{s:'학생',t:'선생님',o:'관찰자'}[r],case:c,day:new Date().toLocaleDateString('sv-SE'),updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
   if(r==='s'){if(!S.sText.trim()){toast('한 줄 적어 주세요');return}d.text=S.sText.trim()}
   if(r==='t'){if(!S.tText.trim()){toast('한 줄 적어 주세요');return}d.text=S.tText.trim();d.mission=S.tMission!=null?MISSIONS[S.tMission][0]:''}
-  if(r==='o'){const ck=CHECKS.map((_,i)=>i).filter(i=>S.checks[i]);if(!ck.length&&!S.quote.trim()){toast('본 장면을 표시하거나 말을 적어 주세요');return}d.checks=ck;d.quote=S.quote.trim();d.guess=S.guess!=null?MISSIONS[S.guess][0]:''}
+  if(r==='o'){const ck=CHECKS.map((_,i)=>i).filter(i=>S.checks[i]);if(!ck.length&&!S.quote.trim()){toast('본 장면을 표시하거나 소감을 적어 주세요');return}d.checks=ck;d.text=S.quote.trim();d.guess=S.guess!=null?MISSIONS[S.guess][0]:''}
   if(!fdb){toast('서버에 연결하지 못했어요. 인터넷을 확인해 주세요');return}
   if(sending)return;sending=true;
   const key=r+c,prev=S.subs[key];
@@ -333,7 +333,7 @@ function renderStudent(){
   </div></div>
   <div class="side"><div class="panel"><div class="lbl">선생님 역할에게 알려 줄 것</div><p class="disp" style="font-size:40px;font-weight:700">${cno(c.n)}</p></div>
   <div class="panel"><h3>연기 요령</h3><ul style="margin:10px 0 0;padding-left:20px;font-size:16px"><li>첫 대사로 시작하세요.</li><li>사연은 질문에 따라 조금씩 꺼내세요.</li><li>마음이 열리는 말을 들으면 솔직하게 반응해 주세요.</li></ul></div>
-  ${subHTML('s','상담이 끝나면','마음이 열린 선생님의 말은 무엇이었나요?',S.sText,'예: 영상 만들 때 어떤 점이 제일 재밌었어?')}</div></div>`;
+  ${subHTML('s','상담 소감','이번 상담을 하며 느낀 점을 자유롭게 적어 주세요.',S.sText,'예: 내 이야기를 끝까지 들어 줘서 숨겨 둔 얘기를 꺼내고 싶어졌다')}</div></div>`;
 }
 function renderTeacher(){
   const c=caseOf(S.tCase);
@@ -346,7 +346,7 @@ function renderTeacher(){
   </div></div>
   <div class="panel"><div class="row" style="justify-content:space-between"><h3>질문 힌트</h3><button class="btn small ghost" data-act="tHint">${S.hint?'접기':'펼치기'}</button></div>
   <div class="hints" ${S.hint?'':'hidden'} style="margin-top:14px">${HINTS.map((h,i)=>`<div class="${i===4?'bad':''}"><h4>${h[0]}</h4><ul>${h[1].map(q=>`<li>${esc(q)}</li>`).join('')}</ul></div>`).join('')}</div></div>
-  ${subHTML('t','상담이 끝나면','선생님 역할을 하며 가장 어려웠던 순간은 언제였나요?',S.tText,'예: 대학 얘기가 나왔을 때 내 생각을 말하고 싶어서 참기 어려웠다')}</div></div>`;
+  ${subHTML('t','상담 소감','이번 상담을 하며 느낀 점을 자유롭게 적어 주세요.',S.tText,'예: 대학 얘기가 나왔을 때 내 생각을 말하고 싶어서 참기 어려웠다')}</div></div>`;
 }
 /* 관찰자 */
 function renderObserver(){
