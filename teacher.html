@@ -111,7 +111,7 @@ function render(){
     const ob=list.filter(r=>r.role==='관찰자'),n=ob.length;
     if(!n){$('#out').innerHTML='<div class="empty">아직 관찰자 기록이 없어요.</div>';return}
     const t=CHECKS.map((c,i)=>[c,ob.filter(r=>(r.checks||[]).includes(i)).length]).sort((a,b)=>b[1]-a[1]);
-    $('#out').innerHTML=`<div class="tally"><div><h2 style="font-size:24px">관찰자 ${n}명이 본 장면</h2><p class="stat">많이 보인 장면이 위, 거의 보이지 않은 장면이 아래에 있어요. 개인 점수가 아니라 이 상담들 전체의 경향이에요.</p></div>
+    $('#out').innerHTML=`<div class="tally"><div><h2 style="font-size:24px">관찰자 ${n}명의 체크리스트</h2><p class="stat">많이 체크된 항목이 위에 있어요.</p></div>
       ${t.map(([c,k])=>{const pc=Math.round(k/n*100);return `<div class="tr"><span>${esc(c)}</span><div class="track"><div class="fill${pc<34?' low':''}" style="width:${pc}%"></div></div><span class="n">${k} / ${n}명</span></div>`}).join('')}</div>`;
   }else{
     const names=[...new Set(list.map(r=>r.name))].sort((a,b)=>a.localeCompare(b,'ko'));
