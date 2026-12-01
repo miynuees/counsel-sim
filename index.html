@@ -138,6 +138,11 @@ textarea{width:100%;font:16px/1.6 "Noto Sans KR",sans-serif;color:var(--ink);bac
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips button{min-height:42px;padding:6px 14px;border-radius:12px;background:var(--soft);font-weight:700;font-size:15px}
 .chips button.on{background:#fdf3d4;color:#1b2a47;box-shadow:inset 0 0 0 2px var(--gold)}
+#guess{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#guess button{text-align:left;padding:10px 14px;display:grid;gap:2px;align-content:start}
+#guess small{font-weight:500;font-size:13px;color:var(--muted);line-height:1.4}
+#guess button.on small{color:#5a4a1c}
+@media(max-width:400px){#guess{grid-template-columns:minmax(0,1fr)}}
 .sub{display:grid;gap:10px}
 .sub h3{font-size:19px}
 .nm{font:16px "Noto Sans KR",sans-serif;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);width:min(220px,100%);min-height:46px}
@@ -348,7 +353,7 @@ function renderObserver(){
   $('#oCase').innerHTML=CASES.map(c=>`<button class="${S.oCase===c.n?'on':''}" data-act="oCase" data-n="${c.n}">${cno(c.n)} ${c.name}</button>`).join('');
   $('#checks').innerHTML=CHECKS.map((t,i)=>`<button class="ck${S.checks[i]?' on':''}" data-act="ck" data-i="${i}" aria-pressed="${!!S.checks[i]}"><i>${S.checks[i]?'✓':''}</i>${t}</button>`).join('');
   $('#oQuote').value=S.quote;
-  $('#guess').innerHTML=MISSIONS.map((m,i)=>`<button class="${S.guess===i?'on':''}" data-act="guess" data-i="${i}">${m[0]}</button>`).join('');
+  $('#guess').innerHTML=MISSIONS.map((m,i)=>`<button class="${S.guess===i?'on':''}" data-act="guess" data-i="${i}">${m[0]}<small>${m[1]}</small></button>`).join('');
   renderInc();renderTimer();renderOSt();
 }
 function renderInc(){
