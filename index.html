@@ -398,7 +398,7 @@ function renderStudent(){
     <div class="sec"><h4>나는 이런 사람</h4><div class="prof">${c.prof.map(p=>`<div><b>${p[0]}</b><span>${esc(p[1])}</span></div>`).join('')}</div></div>
     <div class="sec"><h4>학교에 알려진 나</h4><ul class="dots">${c.school.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
     <div class="sec"><h4>최근에 있었던 일</h4><ul class="tl">${c.tl.map(t=>`<li><small>${t[0]}</small>${esc(t[1])}</li>`).join('')}</ul></div>
-    <div class="sec"><h4>상담에서</h4><div class="talk">${[['쉽게 하는 이야기',c.tiers[0]],['물어보면 하는 이야기',c.tiers[1]],['잘 안 꺼내는 이야기',c.tiers[2]],['나도 잘 모르는 것',c.unsure],['연기할 때',c.mission]].map(r=>`<div class="tr"><b>${r[0]}</b><span>${esc(r[1])}</span></div>`).join('')}</div></div>
+    <div class="sec"><h4>상담에서</h4><p class="note" style="color:#7a5a4c;margin:-4px 0 10px">어떤 이야기를 언제 꺼낼지 정리했어요.</p><div class="talk">${[['처음부터 말해요',c.tiers[0]],['물어보면 말해요',c.tiers[1]],['편해지면 말해요',c.tiers[2]],['나도 잘 모르는 것',c.unsure],['연기할 때',c.mission]].map(r=>`<div class="tr"><b>${r[0]}</b><span>${esc(r[1])}</span></div>`).join('')}</div></div>
     <div class="row"><button class="btn" data-act="sHide">다시 가리기</button></div></div></div>
   </div></div>
   <div class="side"><div class="panel"><h3>시작하기 전에</h3><ol class="steps"><li>선생님 역할에게 <b>"${cno(c.n)}을 골라 주세요"</b>라고 말해요.</li><li>선생님 역할이 화면을 볼 수 없는지 확인하고 사연을 읽어요.</li><li>첫 대사로 상담을 시작해요.</li><li>사연은 질문에 따라 조금씩 꺼내요. 정해진 반응은 없으니, 선생님 말을 듣고 느낀 대로 반응해요.</li></ol></div>
