@@ -103,61 +103,50 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .hints ul{margin:0;padding-left:20px;font-size:16px}
 .hints .bad li{color:var(--coral)}
 /* observer */
-.otabs{display:flex;gap:6px;background:var(--soft);padding:5px;border-radius:16px;width:max-content;max-width:100%;margin-bottom:22px}
-.otabs button{flex:none;min-height:44px;padding:6px 18px;border-radius:12px;font-weight:700;font-size:16px}
-.otabs button.on{background:var(--navy);color:#f5efe3}
-.opane{display:none}.opane.on{display:block;animation:rise .3s}
-.obs{display:grid;gap:10px}
-.oi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px}
-.oi small{display:block;color:var(--muted);font-size:13px}
-.seg{display:flex;background:var(--soft);border-radius:12px;padding:4px;gap:2px}
-.seg button{min-height:40px;padding:4px 10px;border-radius:9px;font-size:14px;white-space:nowrap;color:var(--muted)}
-.seg button.on[data-v=yes]{background:var(--ok);color:#fff}
-.seg button.on[data-v=part]{background:var(--part);color:#1b2a47}
-.seg button.on[data-v=no]{background:#8a94a8;color:#fff}
-.seg button.on[data-v=na]{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
-textarea{width:100%;font:16px/1.6 "Noto Sans KR",sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;resize:vertical;min-height:90px}
-.viz{display:grid;gap:16px}
-.vz h4{margin:0;font-size:17px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.vz h4 span{font-weight:500;font-size:14px;color:var(--muted)}
-.bar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--soft);margin-top:6px}
-.bar i{display:block;height:100%;transition:width .4s}
-.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--muted)}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}
-.inc{max-width:560px;margin:0 auto;display:grid;gap:16px}
-.icard .face{min-height:300px;display:flex;flex-direction:column;justify-content:center;padding:28px;gap:14px}
+.ocase{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:18px}
+.ocase b{font-size:16px}
+.checks{display:grid;gap:8px}
+.ck{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--soft);border-radius:14px;padding:12px 14px;min-height:52px;font-size:17px;transition:background .15s}
+.ck i{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--line);background:var(--card);display:grid;place-items:center;color:#fff;font-style:normal;font-weight:700;font-size:16px}
+.ck.on{background:#d9efe4;color:#1b2a47}
+.ck.on i{background:var(--ok);border-color:var(--ok)}
+textarea{width:100%;font:16px/1.6 "Noto Sans KR",sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;resize:vertical;min-height:80px}
+.icard .face{min-height:210px;display:flex;flex-direction:column;justify-content:center;padding:22px;gap:10px}
 .icard .front{background:var(--navy);color:#f5efe3;align-items:center;text-align:center;background-image:radial-gradient(circle at 50% 50%,#ffffff14 0 30%,transparent 31%),repeating-linear-gradient(-45deg,#ffffff0a 0 10px,transparent 10px 20px)}
-.icard .front .disp{font-size:32px}
+.icard .front .disp{font-size:26px}
 .icard .back{background:#fde3dc;color:#3b2a20;border:2px solid var(--coral)}
-.icard .back small{font-weight:700;color:#b04a39;font-size:15px}
-.icard .back .itxt{font-family:"IBM Plex Sans KR",sans-serif;font-weight:700;font-size:clamp(23px,3vw,30px);line-height:1.35}
-.icard .back .itip{font-size:16px;background:#ffffffb0;border-radius:12px;padding:12px 14px}
-.dots{display:flex;gap:6px;justify-content:center}
-.dots i{width:12px;height:12px;border-radius:50%;background:var(--navy)}
-.dots i.used{background:var(--line)}
-.tw{display:grid;gap:18px;justify-items:center}
-.ring{position:relative;width:min(340px,78vw);aspect-ratio:1}
+.icard .back small{font-weight:700;color:#b04a39;font-size:14px}
+.icard .back .itxt{font-family:"IBM Plex Sans KR",sans-serif;font-weight:700;font-size:clamp(21px,2.4vw,26px);line-height:1.4}
+.tw{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.ring{position:relative;width:150px;aspect-ratio:1}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .ring .trk{stroke:var(--soft)}
 .ring .arc{stroke:var(--navy);transition:stroke-dashoffset .3s linear,stroke .3s}
 .ring .num{position:absolute;inset:0;display:grid;place-items:center;align-content:center;text-align:center}
-.ring .num b{font-family:"IBM Plex Sans KR",sans-serif;font-size:clamp(56px,9vw,84px);font-variant-numeric:tabular-nums;letter-spacing:-.03em;line-height:1}
-.ring .num span{font-size:16px;color:var(--muted);margin-top:6px}
+.ring .num b{font-family:"IBM Plex Sans KR",sans-serif;font-size:40px;font-variant-numeric:tabular-nums;letter-spacing:-.03em;line-height:1}
+.ring .num span{font-size:13px;color:var(--muted);margin-top:4px}
 .tw.warn .arc{stroke:var(--coral)}
 .tw.warn .ring{animation:pulse 1s infinite}
 .tw.warn .num span{color:var(--coral);font-weight:700}
-@keyframes pulse{50%{transform:scale(1.025)}}
-.presets{display:flex;gap:6px;background:var(--soft);padding:5px;border-radius:14px}
-.presets button{min-height:42px;padding:4px 18px;border-radius:10px;font-weight:700}
+@keyframes pulse{50%{transform:scale(1.03)}}
+.tctl{display:grid;gap:10px;justify-items:start}
+.presets{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:12px}
+.presets button{min-height:38px;padding:4px 14px;border-radius:9px;font-weight:700;font-size:15px}
 .presets button.on{background:var(--navy);color:#f5efe3}
 .modal{position:fixed;inset:0;z-index:50;background:#0e1729cc;display:grid;place-items:center;padding:20px;animation:rise .3s}
 .modal .box{background:var(--bg);color:var(--ink);border-radius:24px;padding:28px;max-width:480px;width:100%;display:grid;gap:16px;text-align:center}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips button{min-height:42px;padding:6px 14px;border-radius:12px;background:var(--soft);font-weight:700;font-size:15px}
 .chips button.on{background:#fdf3d4;color:#1b2a47;box-shadow:inset 0 0 0 2px var(--gold)}
+.modal .box.fb{max-width:620px;max-height:90vh;overflow:auto;text-align:left;padding:0;gap:0}
+.fb .fbh{background:var(--navy);color:#f5efe3;padding:24px 26px}
+.fb .fbh h2{font-size:30px}
+.fb .fbb{padding:22px 26px;display:grid;gap:18px}
+.fb ul{margin:0;padding-left:20px}
+.fb .guess{background:#fdf3d4;color:#1b2a47;border-radius:14px;padding:14px 16px}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--navy);color:#f5efe3;padding:12px 20px;border-radius:12px;font-weight:700;z-index:60;font-size:16px}
 @media(max-width:900px){.roles{grid-template-columns:minmax(0,1fr)}.rcard{min-height:0;display:grid;grid-template-columns:120px minmax(0,1fr);column-gap:20px;align-items:center}.rcard .art{grid-row:1/4;height:120px;margin:0}.rcard .art svg{width:88px;height:88px}.rcard h2{font-size:28px}.rcard .go{margin-top:0}.cases{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){body{font-size:16px}.rcard{grid-template-columns:88px minmax(0,1fr);padding:20px}.rcard .art{height:88px}.rcard .art svg{width:64px;height:64px}.case{min-height:180px;padding:18px}.case strong{font-size:18px}.oi{grid-template-columns:minmax(0,1fr)}.seg button{flex:1;padding:4px;font-size:13px}.otabs{width:100%}.otabs button{flex:1;padding:6px 8px}}
+@media(max-width:600px){body{font-size:16px}.rcard{grid-template-columns:88px minmax(0,1fr);padding:20px}.rcard .art{height:88px}.rcard .art svg{width:64px;height:64px}.case{min-height:180px;padding:18px}.case strong{font-size:18px}.ring{width:120px}.ring .num b{font-size:32px}}
 @media(max-width:400px){.cases{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -176,7 +165,7 @@ textarea{width:100%;font:16px/1.6 "Noto Sans KR",sans-serif;color:var(--ink);bac
   <div class="roles">
     <a class="rcard" href="#student" style="background:#fbd9c4"><div class="art"><svg viewBox="0 0 120 120" fill="none" stroke="#1b2a47" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="44" r="20"/><path d="M24 104c4-20 18-32 36-32s32 12 36 32"/><path d="M84 22h22v16H92l-8 6z" fill="#fff"/><path d="M90 30h10"/></svg></div><h2>학생</h2><p>시나리오를 골라 고민을 안고 상담실에 들어갑니다. 숨겨진 사연은 나만 알아요.</p><span class="go">시나리오 고르기 →</span></a>
     <a class="rcard" href="#teacher" style="background:#cfe3f6"><div class="art"><svg viewBox="0 0 120 120" fill="none" stroke="#1b2a47" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="54" cy="44" r="20"/><path d="M18 104c4-20 18-32 36-32s32 12 36 32"/><circle cx="94" cy="34" r="12" fill="#fff"/><path d="M103 43l9 9"/></svg></div><h2>선생님</h2><p>학생의 첫마디만 듣고 상담을 시작합니다. 비밀 미션도 하나 뽑아요.</p><span class="go">시나리오 고르기 →</span></a>
-    <a class="rcard" href="#observer" style="background:#cdebdc"><div class="art"><svg viewBox="0 0 120 120" fill="none" stroke="#1b2a47" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="28" y="18" width="64" height="86" rx="8" fill="#fff"/><path d="M46 14h28v12H46z" fill="#cdebdc"/><path d="M40 46l6 6 10-12M40 70l6 6 10-12M64 48h16M64 72h16"/></svg></div><h2>관찰자</h2><p>상담을 지켜보며 기록하고, 타이머와 돌발 상황 카드를 맡아요.</p><span class="go">관찰 시작하기 →</span></a>
+    <a class="rcard" href="#observer" style="background:#cdebdc"><div class="art"><svg viewBox="0 0 120 120" fill="none" stroke="#1b2a47" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="28" y="18" width="64" height="86" rx="8" fill="#fff"/><path d="M46 14h28v12H46z" fill="#cdebdc"/><path d="M40 46l6 6 10-12M40 70l6 6 10-12M64 48h16M64 72h16"/></svg></div><h2>관찰자</h2><p>타이머와 돌발 상황 카드를 맡고, 눈에 띈 장면을 톡 눌러 표시해요.</p><span class="go">관찰 시작하기 →</span></a>
   </div>
 </div></section>
 
@@ -184,30 +173,30 @@ textarea{width:100%;font:16px/1.6 "Noto Sans KR",sans-serif;color:var(--ink);bac
 <section class="view band" id="v-teacher"><div class="wrap" id="tWrap"></div></section>
 
 <section class="view band" id="v-observer"><div class="wrap">
-  <div class="head"><h2>관찰자</h2><p class="lead">선생님 역할의 말과 행동을 보이는 그대로 표시하세요. 점수나 순위는 매기지 않아요.</p></div>
-  <div class="otabs"><button data-act="otab" data-t="rec">관찰 기록</button><button data-act="otab" data-t="timer">타이머</button><button data-act="otab" data-t="inc">돌발 상황 카드</button></div>
-  <div class="opane" data-p="rec"><div class="two">
-    <div class="obs" id="obsList"></div>
+  <div class="head"><h2>관찰자</h2><p class="lead">상담을 지켜보다가, 본 장면을 톡 눌러 표시하세요.</p></div>
+  <div class="ocase"><b>지금 보는 CASE</b><div class="chips" id="oCase"></div></div>
+  <div class="two">
     <div class="side">
-      <div class="panel"><h3>역량별로 보기</h3><p class="note" style="margin:4px 0 14px">어떤 장면이 드러났는지 보여 줄 뿐, 선생님 역할을 평가하지 않아요.</p><div class="viz" id="viz"></div>
-        <div class="legend" style="margin-top:14px"><span><i style="background:var(--ok)"></i>관찰됨</span><span><i style="background:var(--part)"></i>일부 관찰됨</span><span><i style="background:#8a94a8"></i>관찰되지 않음</span><span><i style="background:var(--line)"></i>해당 없음</span></div></div>
-      <div class="panel"><h3>비밀 미션 추리</h3><p class="note" style="margin:4px 0 12px">선생님 역할은 비밀 미션을 하나 갖고 있어요. 무엇이었을지 골라 보세요.</p><div class="chips" id="guess"></div></div>
-      <div class="panel" style="display:grid;gap:12px">
-        <label for="oQuote"><b>인상 깊었던 선생님의 말</b></label><textarea id="oQuote" placeholder="예: 그 영상 만들 때는 시간 가는 줄 몰랐겠네?"></textarea>
-        <label for="oImprove"><b>다음에 시도해 볼 점</b></label><textarea id="oImprove" placeholder="예: 직업 추천 전에 좋아하는 것을 한 번 더 물어보기"></textarea>
-        <div class="row"><button class="btn" data-act="showFb">선생님에게 보여주기</button><button class="btn ghost" data-confirm="oReset">새 상담 기록 시작</button></div>
+      <div class="panel"><div class="tw" id="tw">
+        <div class="ring"><svg viewBox="0 0 200 200"><circle class="trk" cx="100" cy="100" r="88" fill="none" stroke-width="16"/><circle class="arc" cx="100" cy="100" r="88" fill="none" stroke-width="16" stroke-linecap="round" stroke-dasharray="552.92"/></svg><div class="num"><b class="tt">5:00</b><span class="ts">준비</span></div></div>
+        <div class="tctl"><div class="presets"><button data-act="preset" data-m="3">3분</button><button data-act="preset" data-m="5">5분</button><button data-act="preset" data-m="7">7분</button></div>
+        <div class="row"><button class="btn tgo" data-act="tgo">시작</button><button class="btn ghost" data-act="treset">초기화</button></div></div>
+      </div></div>
+      <div class="panel" style="display:grid;gap:14px" id="incw">
+        <div class="row" style="justify-content:space-between"><h3>돌발 상황 카드</h3><span class="note ileft"></span></div>
+        <div class="flip icard"><div class="flip-in"><div class="face front"><span class="disp">돌발 상황</span><span class="ihint" style="color:#cdd6ea;font-size:15px"></span></div><div class="face back"><small class="inum"></small><p class="itxt"></p><p class="note inote" style="color:#7a4a3c">학생 역할에게 보여 주고, 다음 대답에서 이렇게 하게 해 주세요.</p></div></div></div>
+        <div class="row"><button class="btn coral" data-act="draw">카드 뽑기</button><button class="btn ghost small" data-act="shuffle">다시 섞기</button></div>
       </div>
     </div>
-  </div></div>
-  <div class="opane" data-p="timer"><div class="tw" id="tw"><div class="presets">
-    <button data-act="preset" data-m="3">3분</button><button data-act="preset" data-m="5">5분</button><button data-act="preset" data-m="7">7분</button></div>
-    <div class="ring"><svg viewBox="0 0 200 200"><circle class="trk" cx="100" cy="100" r="88" fill="none" stroke-width="14"/><circle class="arc" cx="100" cy="100" r="88" fill="none" stroke-width="14" stroke-linecap="round" stroke-dasharray="552.92"/></svg><div class="num"><b class="tt">5:00</b><span class="ts">준비</span></div></div>
-    <div class="row" style="justify-content:center"><button class="btn tgo" data-act="tgo">시작</button><button class="btn ghost" data-act="treset">초기화</button><button class="btn coral" data-act="otab" data-t="inc">돌발 카드 뽑기</button></div></div></div>
-  <div class="opane" data-p="inc"><div class="inc" id="incw">
-    <div class="flip icard"><div class="flip-in"><div class="face front"><span class="disp">돌발 상황</span><span style="color:#cdd6ea;font-size:15px">상담 중에 한 장 뽑아 선생님 역할에게 보여 주세요</span></div><div class="face back"><small class="inum"></small><p class="itxt"></p><p class="itip"></p></div></div></div>
-    <div class="dots"></div>
-    <div class="row" style="justify-content:center"><button class="btn coral" data-act="draw">카드 뽑기</button><button class="btn ghost" data-act="shuffle">덱 다시 섞기</button></div>
-    <p class="note ileft" style="text-align:center"></p></div></div>
+    <div class="side">
+      <div class="panel"><h3 style="margin-bottom:12px">본 장면</h3><div class="checks" id="checks"></div></div>
+      <div class="panel"><h3>비밀 미션 추리</h3><p class="note" style="margin:4px 0 12px">선생님 역할의 비밀 미션은 무엇이었을까요?</p><div class="chips" id="guess"></div></div>
+      <div class="panel" style="display:grid;gap:12px">
+        <label for="oQuote"><b>인상 깊었던 선생님의 말</b></label><textarea id="oQuote" placeholder="예: 그 영상 만들 때는 시간 가는 줄 몰랐겠네?"></textarea>
+        <div class="row"><button class="btn" data-act="showFb">선생님에게 보여주기</button><button class="btn ghost" data-confirm="oReset">새 상담 시작</button></div>
+      </div>
+    </div>
+  </div>
 </div></section>
 </main>
 <div id="modalRoot"></div>
@@ -266,21 +255,19 @@ const HINTS=[
 ['탐색 넓히기',['그 길로 가는 방법이 하나만 있는 건 아니라면, 또 어떤 길이 있을까?','네가 원하는 삶에서 꼭 지키고 싶은 건 뭐야?']],
 ['다음 행동 정하기',['이번 주에 작게 해 볼 수 있는 일 하나를 고른다면?','다음에 만나면 어떤 이야기를 들려줄 수 있을까?']],
 ['피하면 좋은 말',['"그건 현실적으로 어렵지."','"일단 성적부터 올리고 생각하자."','"그냥 열심히 하면 돼."']]];
-const INCIDENTS=[
-['학생이 갑자기 침묵한다.','서둘러 채우지 말고 기다린 뒤 "지금 어떤 생각이 들어?"라고 물어보세요.'],
-['학생이 부모님에게 절대 말하지 말라고 한다.','쉽게 약속하기보다 비밀보장의 한계를 솔직하게 설명해 보세요.'],
-['학생이 "선생님은 처음부터 꿈이 확실했어요?"라고 되묻는다.','짧고 솔직하게 답한 뒤 대화의 중심을 다시 학생에게 돌려주세요.'],
-['학생이 "그런 정보는 챗GPT도 알려줘요"라고 말한다.','정보 전달이 아니라 학생의 생각을 함께 정리하는 대화로 바꿔 보세요.'],
-['학생이 친구와 자신을 비교한다.','비교 속에 숨은 감정을 먼저 읽어 주세요.'],
-['학생이 "선생님이 그냥 정해 주세요"라고 한다.','대신 정해 주지 않으면서 선택의 기준을 함께 세워 보세요.'],
-['상담 시간이 1분밖에 남지 않았다.','오늘 이야기를 한 문장으로 정리하고 다음 행동 하나를 정해 보세요.'],
-['학생이 "다른 선생님도 똑같은 말 했어요"라며 불신을 표현한다.','방어하지 말고 그 말을 들었을 때의 마음을 물어보세요.']];
-const OBS=[['학생의 말을 중간에 끊지 않았다.',0],['학생의 감정을 이해하고 반영했다.',0],['개방형 질문을 활용했다.',1],['학생의 흥미와 강점을 탐색했다.',1],['자신의 가치관을 강요하지 않았다.',2],['성적이나 직업에 대한 편견을 드러내지 않았다.',2],['학생이 스스로 대안을 생각하도록 도왔다.',3],['실천 가능한 다음 행동을 함께 정했다.',3]];
-const COMPS=['경청과 공감','질문과 탐색','존중과 중립','자기결정 지원'];
-const OV={yes:'관찰됨',part:'일부 관찰됨',no:'관찰되지 않음',na:'해당 없음'};
+const INC={
+1:['(대답 없이 휴대폰만 만지작거리며 한참 말이 없다)','엄마한테는 말하지 마세요. 또 쓸데없는 짓 한다고 할 거예요.','그런 건 챗GPT한테 물어보면 다 나와요.'],
+2:['선생님은 처음부터 선생님이 꿈이셨어요?','그냥 선생님이 정해 주세요. 의대 갈까요, 말까요?','다른 애들은 다 목표가 확실한데 저만 이래요.'],
+3:['다른 선생님들도 다 똑같은 말 했어요. 학교는 다녀야 한다고.','제 친구는 구독자가 만 명이에요. 저는 아직 멀었죠.','(팔짱을 끼고 대답하지 않는다)'],
+4:['AI한테 물어보니까 화가는 곧 사라질 직업이래요.','친구 그림은 AI보다 낫대요. 제 건 아니고요.','선생님은 그림 그려 보신 적 있어요?'],
+5:['선생님도 결국 대학은 가라고 하실 거죠?','부모님한테는 아직 말 안 했어요. 절대 말하지 마세요.','그냥 선생님이 정해 주세요. 뭐가 맞는지 모르겠어요.'],
+6:['선생님은 공부 잘하셨으니까 모르시잖아요.','(고개를 숙이고 한참 말이 없다)','다른 선생님은 그냥 점수 맞춰서 원서 쓰라고 하셨어요.']};
+const TIMECARD='상담 시간이 1분 남았다고 두 사람에게 알려 주세요.';
+const deckOf=n=>[...INC[n],TIMECARD];
+const CHECKS=['말을 끊지 않고 끝까지 들었다','학생의 감정을 말로 돌려주었다','열린 질문을 했다','학생의 흥미나 강점을 물었다','자기 생각을 강요하지 않았다','성적·직업에 대한 편견을 드러내지 않았다','학생이 스스로 방법을 생각하게 했다','다음에 해 볼 일을 함께 정했다'];
 
-const KEY='counselSim.v2';
-const S=Object.assign({sCase:null,sOpen:false,tCase:null,tMission:null,hint:false,marks:{},quote:'',improve:'',guess:null,drawn:[],cur:null,dur:300,otab:'rec'},load());
+const KEY='counselSim.v3';
+const S=Object.assign({sCase:null,sOpen:false,tCase:null,tMission:null,hint:false,oCase:null,checks:{},quote:'',guess:null,drawn:[],cur:null,dur:300},load());
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -326,46 +313,33 @@ function renderTeacher(){
 }
 /* 관찰자 */
 function renderObserver(){
-  $$('.otabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===S.otab));
-  $$('.opane').forEach(p=>p.classList.toggle('on',p.dataset.p===S.otab));
-  $('#obsList').innerHTML=OBS.map((o,i)=>`<div class="oi"><p>${o[0]}<small>${COMPS[o[1]]}</small></p><div class="seg" role="group">${Object.keys(OV).map(v=>`<button class="${S.marks[i]===v?'on':''}" data-act="mark" data-i="${i}" data-v="${v}" aria-pressed="${S.marks[i]===v}">${OV[v]}</button>`).join('')}</div></div>`).join('');
-  $('#oQuote').value=S.quote;$('#oImprove').value=S.improve;
+  $('#oCase').innerHTML=CASES.map(c=>`<button class="${S.oCase===c.n?'on':''}" data-act="oCase" data-n="${c.n}">${cno(c.n)} ${c.name}</button>`).join('');
+  $('#checks').innerHTML=CHECKS.map((t,i)=>`<button class="ck${S.checks[i]?' on':''}" data-act="ck" data-i="${i}" aria-pressed="${!!S.checks[i]}"><i>${S.checks[i]?'✓':''}</i>${t}</button>`).join('');
+  $('#oQuote').value=S.quote;
   $('#guess').innerHTML=MISSIONS.map((m,i)=>`<button class="${S.guess===i?'on':''}" data-act="guess" data-i="${i}">${m[0]}</button>`).join('');
-  renderViz();renderInc();renderTimer();
+  renderInc();renderTimer();
 }
 function showFb(){
-  const seen=OBS.filter((o,i)=>S.marks[i]==='yes').map(o=>o[0]),part=OBS.filter((o,i)=>S.marks[i]==='part').map(o=>o[0]);
+  const seen=CHECKS.filter((t,i)=>S.checks[i]);
   const g=S.guess!=null?MISSIONS[S.guess]:null;
   $('#modalRoot').innerHTML=`<div class="modal" data-act="close"><div class="box fb"><div class="fbh"><h2>관찰자가 본 오늘의 상담</h2><p style="color:#cdd6ea;margin-top:6px">평가가 아니라, 다음 상담을 위한 거울이에요.</p></div><div class="fbb">
-   ${seen.length?`<div><div class="lbl">잘 드러난 장면</div><ul>${seen.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
-   ${part.length?`<div><div class="lbl">조금 보인 장면</div><ul>${part.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+   ${seen.length?`<div><div class="lbl">눈에 띈 장면</div><ul>${seen.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
    ${S.quote?`<div><div class="lbl">인상 깊었던 선생님의 말</div><p class="quote" style="font-size:20px">“${esc(S.quote)}”</p></div>`:''}
-   ${S.improve?`<div><div class="lbl">다음에 시도해 볼 점</div><p>${esc(S.improve)}</p></div>`:''}
-   ${!seen.length&&!part.length&&!S.quote&&!S.improve?'<p class="note">아직 기록한 내용이 없어요.</p>':''}
+   ${!seen.length&&!S.quote?'<p class="note">아직 표시한 장면이 없어요.</p>':''}
    <div class="guess"><div class="lbl" style="color:#8a6a1c">관찰자의 비밀 미션 추리</div><p style="font-family:'IBM Plex Sans KR',sans-serif;font-weight:700;font-size:24px">${g?esc(g[0]):'추리하지 않음'}</p>${g?`<p style="font-size:15px">${esc(g[1])}</p><p style="font-size:15px;margin-top:8px">선생님 역할은 자기 미션을 공개해 보세요. 맞았나요?</p>`:''}</div>
    <div class="row" style="justify-content:flex-end"><button class="btn" data-act="close">닫기</button></div></div></div></div>`;
 }
-function renderViz(){
-  $('#viz').innerHTML=COMPS.map((name,k)=>{
-    const its=OBS.map((o,i)=>[o,i]).filter(x=>x[0][1]===k).map(x=>S.marks[x[1]]);
-    const cnt=v=>its.filter(x=>x===v).length,w=v=>(cnt(v)/its.length*100)+'%';
-    const valid=its.filter(v=>v&&v!=='na');
-    let say='아직 표시 전';
-    if(its.every(v=>v==='na'))say='이번 상담과는 관련이 적었어요';
-    else if(valid.length)say=cnt('yes')===valid.length?'여러 장면에서 드러났어요':cnt('yes')+cnt('part')>0?'일부 장면에서 드러났어요':'다음에 시도해 볼 만해요';
-    return `<div class="vz"><h4>${name}<span>${say}</span></h4><div class="bar"><i style="width:${w('yes')};background:var(--ok)"></i><i style="width:${w('part')};background:var(--part)"></i><i style="width:${w('no')};background:#8a94a8"></i><i style="width:${w('na')};background:var(--line)"></i></div></div>`}).join('');
-}
 function renderInc(){
-  const w=$('#incw'),left=INCIDENTS.length-S.drawn.length,cur=S.cur!=null?INCIDENTS[S.cur]:null;
+  const w=$('#incw'),n=S.oCase,deck=n?deckOf(n):[],left=deck.length-S.drawn.length,cur=n&&S.cur!=null?deck[S.cur]:null;
   w.querySelector('.flip').classList.toggle('flipped',!!cur);
-  if(cur){w.querySelector('.inum').textContent=`돌발 상황 ${S.drawn.length} / ${INCIDENTS.length}`;w.querySelector('.itxt').textContent=cur[0];w.querySelector('.itip').textContent='생각해 볼 점 · '+cur[1]}
-  w.querySelector('.dots').innerHTML=INCIDENTS.map((_,i)=>`<i class="${i<S.drawn.length?'used':''}"></i>`).join('');
-  w.querySelector('.ileft').textContent=left?`남은 카드 ${left}장`:'카드를 모두 뽑았어요. 덱을 다시 섞어 주세요.';
-  w.querySelector('[data-act=draw]').disabled=!left;
+  w.querySelector('.ihint').textContent=n?`${caseOf(n).name} 학생에게 맞춘 카드 ${deck.length}장`:'먼저 위에서 지금 보는 CASE를 고르세요';
+  if(cur){const act=cur.startsWith('('),tm=cur===TIMECARD;w.querySelector('.inum').textContent=tm?'시간 카드':act?'학생 역할이 이렇게 행동해요':'학생 역할이 이 말을 해요';w.querySelector('.itxt').textContent=tm||act?cur.replace(/^\(|\)$/g,''):'“'+cur+'”';w.querySelector('.inote').hidden=tm}
+  w.querySelector('.ileft').textContent=n?(left?`남은 카드 ${left}장`:'모두 뽑았어요'):'';
+  w.querySelector('[data-act=draw]').disabled=!n||!left;
 }
 let drawing=false;
 function draw(){
-  if(drawing)return;const pool=INCIDENTS.map((_,i)=>i).filter(i=>!S.drawn.includes(i));if(!pool.length)return;
+  if(drawing||!S.oCase)return;const deck=deckOf(S.oCase);const pool=deck.map((_,i)=>i).filter(i=>!S.drawn.includes(i));if(!pool.length)return;
   drawing=true;const had=S.cur!=null;S.cur=null;renderInc();
   setTimeout(()=>{const k=pool[Math.floor(Math.random()*pool.length)];S.drawn.push(k);S.cur=k;save();renderInc();drawing=false},had?450:60);
 }
@@ -386,7 +360,7 @@ function beep(n){try{actx=actx||new (window.AudioContext||window.webkitAudioCont
 function tick(){
   T.left=Math.max(0,(T.end-Date.now())/1000);
   if(T.left<=60&&!T.warned){T.warned=true;beep(2);toast('종료 1분 전이에요')}
-  if(T.left<=0){stopT();beep(3);$('#modalRoot').innerHTML=`<div class="modal" data-act="close"><div class="box"><h2>상담 종료</h2><p style="font-size:18px">마무리 인사를 하고, 관찰 기록을 바탕으로 이야기를 나눠 보세요.</p><div class="row" style="justify-content:center"><button class="btn" data-act="toRec">관찰 기록 보기</button><button class="btn ghost" data-act="close">닫기</button></div></div></div>`}
+  if(T.left<=0){stopT();beep(3);$('#modalRoot').innerHTML=`<div class="modal" data-act="close"><div class="box"><h2>상담 종료</h2><p style="font-size:18px">마무리 인사를 하고, 관찰 기록을 바탕으로 이야기를 나눠 보세요.</p><div class="row" style="justify-content:center"><button class="btn" data-act="showFb">선생님에게 보여주기</button><button class="btn ghost" data-act="close">닫기</button></div></div></div>`}
   renderTimer();
 }
 function stopT(){T.run=false;clearInterval(T.iv);T.iv=null}
@@ -399,7 +373,7 @@ function spin(){const cs=$$('#sWrap .case');let k=0;const steps=10+Math.floor(Ma
 const armed={};
 document.addEventListener('click',e=>{
   const cf=e.target.closest('[data-confirm]');
-  if(cf){const k=cf.dataset.confirm;if(armed[k]){clearTimeout(armed[k].t);cf.textContent=armed[k].txt;cf.classList.remove('armed');delete armed[k];if(k==='oReset'){S.marks={};S.quote='';S.improve='';S.guess=null;save();renderObserver();toast('새 기록지를 열었어요')}}else{armed[k]={txt:cf.textContent,t:setTimeout(()=>{cf.textContent=armed[k].txt;cf.classList.remove('armed');delete armed[k]},3000)};cf.textContent='한 번 더 누르면 지워져요';cf.classList.add('armed')}return}
+  if(cf){const k=cf.dataset.confirm;if(armed[k]){clearTimeout(armed[k].t);cf.textContent=armed[k].txt;cf.classList.remove('armed');delete armed[k];if(k==='oReset'){S.checks={};S.quote='';S.guess=null;S.drawn=[];S.cur=null;save();resetT();renderObserver();toast('새 상담을 시작해요')}}else{armed[k]={txt:cf.textContent,t:setTimeout(()=>{cf.textContent=armed[k].txt;cf.classList.remove('armed');delete armed[k]},3000)};cf.textContent='한 번 더 누르면 지워져요';cf.classList.add('armed')}return}
   const b=e.target.closest('[data-act]');if(!b)return;
   if(b.classList.contains('modal')&&e.target!==b)return;
   ({
@@ -410,19 +384,17 @@ document.addEventListener('click',e=>{
    sHide(){S.sOpen=false;save();$('#sFlip').classList.remove('flipped')},
    tMission(){const had=S.tMission!=null;let k;do{k=Math.floor(Math.random()*6)}while(k===S.tMission);if(had){$('#mCard').classList.remove('flipped');setTimeout(()=>{S.tMission=k;save();renderTeacher()},450)}else{S.tMission=k;save();renderTeacher()}},
    tHint(){S.hint=!S.hint;save();renderTeacher()},
-   otab(){S.otab=b.dataset.t;save();renderObserver()},
-   mark(){const i=b.dataset.i;S.marks[i]=S.marks[i]===b.dataset.v?undefined:b.dataset.v;save();b.parentNode.querySelectorAll('button').forEach(x=>{const on=S.marks[i]===x.dataset.v;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});renderViz()},
-   draw, shuffle(){S.drawn=[];S.cur=null;save();renderInc();toast('덱을 다시 섞었어요')},
+   oCase(){const n=+b.dataset.n;if(S.oCase!==n){S.oCase=n;S.drawn=[];S.cur=null;save();renderObserver()}},
+   ck(){const i=b.dataset.i;S.checks[i]=!S.checks[i];save();b.classList.toggle('on',S.checks[i]);b.setAttribute('aria-pressed',S.checks[i]);b.querySelector('i').textContent=S.checks[i]?'✓':''},
+   draw, shuffle(){S.drawn=[];S.cur=null;save();renderInc();toast('카드를 다시 섞었어요')},
    preset(){if(T.run)return;S.dur=+b.dataset.m*60;save();resetT()},
    tgo(){goT()}, treset(){resetT()},
    guess(){const i=+b.dataset.i;S.guess=S.guess===i?null:i;save();$$('#guess button').forEach((x,j)=>x.classList.toggle('on',S.guess===j))},
    showFb,
-   close(){$('#modalRoot').innerHTML=''},
-   toRec(){$('#modalRoot').innerHTML='';S.otab='rec';save();renderObserver()}
+   close(){$('#modalRoot').innerHTML=''}
   })[b.dataset.act]?.();
 });
 $('#oQuote').addEventListener('input',e=>{S.quote=e.target.value;save()});
-$('#oImprove').addEventListener('input',e=>{S.improve=e.target.value;save()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modalRoot').innerHTML=''});
 window.addEventListener('hashchange',route);
 renderStudent();renderTeacher();renderObserver();route();
