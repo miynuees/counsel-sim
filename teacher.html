@@ -66,7 +66,7 @@ select{min-height:44px;padding:6px 12px;border-radius:12px;border:1.5px solid va
   <div class="head"><div><h1>모아보기</h1><p class="stat" id="stat">불러오는 중...</p></div>
     <div class="row"><button class="btn ghost" id="qrBtn">학생 접속 QR</button><a class="btn ghost" href="./">활동 화면으로</a><button class="btn" id="copyAll">보이는 글 전체 복사</button></div></div>
   <div class="bar">
-    <div class="seg" id="mode"><button data-v="case" class="on">CASE별</button><button data-v="tally">본 장면 모아보기</button><button data-v="person">사람별</button></div>
+    <div class="seg" id="mode"><button data-v="case" class="on">CASE별</button><button data-v="tally">체크리스트 모아보기</button><button data-v="person">사람별</button></div>
     <select id="day"><option value="">모든 날짜</option></select>
     <select id="cf"><option value="">모든 CASE</option></select>
   </div>
@@ -104,7 +104,7 @@ function render(){
       return `<div class="case"><div class="chead" style="background:${c[3]}"><h2>CASE 0${c[0]} · ${esc(c[1])}</h2><span style="font-weight:700">${c[2]}</span></div><div class="cols">
         <div class="col"><h3>학생 역할의 소감</h3>${st.map(r=>item(r,`<p>${esc(r.text)}</p>`)).join('')||'<p class="none">아직 없어요</p>'}</div>
         <div class="col"><h3>선생님 역할의 소감</h3>${te.map(r=>item(r,`<p>${esc(r.text)}</p>${r.mission?`<span class="tag">미션: ${esc(r.mission)}</span>`:''}`)).join('')||'<p class="none">아직 없어요</p>'}</div>
-        <div class="col"><h3>관찰자의 소감과 본 장면</h3>${ob.map(r=>item(r,`${r.text?`<p>${esc(r.text)}</p>`:''}${r.quote?`<p>“${esc(r.quote)}”</p>`:''}<div>${(r.checks||[]).map(i=>`<span class="tag g">${esc(CHECKS[i])}</span>`).join('')}${r.guess?`<span class="tag">미션 추리: ${esc(r.guess)}</span>`:''}</div>`)).join('')||'<p class="none">아직 없어요</p>'}</div>
+        <div class="col"><h3>관찰자의 소감과 체크리스트</h3>${ob.map(r=>item(r,`${r.text?`<p>${esc(r.text)}</p>`:''}${r.quote?`<p>“${esc(r.quote)}”</p>`:''}<div>${(r.checks||[]).map(i=>`<span class="tag g">${esc(CHECKS[i])}</span>`).join('')}${r.guess?`<span class="tag">미션 추리: ${esc(r.guess)}</span>`:''}</div>`)).join('')||'<p class="none">아직 없어요</p>'}</div>
       </div></div>`}).join('');
   }else if(mode==='tally'){
     const ob=list.filter(r=>r.role==='관찰자'),n=ob.length;
@@ -118,7 +118,7 @@ function render(){
   }
 }
 function textOf(){return shown().map(r=>`[${r.role} · CASE 0${r.case}] ${r.name}\n`+(r.text||'')+(r.mission?`\n미션: ${r.mission}`:'')+(r.quote?`
-인상 깊은 말: ${r.quote}`:'')+((r.checks||[]).length?`\n본 장면: ${r.checks.map(i=>CHECKS[i]).join(', ')}`:'')+(r.guess?`\n미션 추리: ${r.guess}`:'')).join('\n\n')}
+인상 깊은 말: ${r.quote}`:'')+((r.checks||[]).length?`\n체크리스트: ${r.checks.map(i=>CHECKS[i]).join(', ')}`:'')+(r.guess?`\n미션 추리: ${r.guess}`:'')).join('\n\n')}
 function start(){
   $('#gate').hidden=true;$('#app').hidden=false;
   try{firebase.initializeApp({apiKey:"AIzaSyBtSooSc-eg4zMHQ_QF-ErmYJmtaYT1Fkg",authDomain:"limi-88231.firebaseapp.com",projectId:"limi-88231",messagingSenderId:"361025367626",appId:"1:361025367626:web:19d4e19d54558d4a79c0b3"});db=firebase.firestore()}catch(e){$('#stat').textContent='서버에 연결하지 못했어요.';return}

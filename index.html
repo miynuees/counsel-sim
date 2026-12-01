@@ -207,7 +207,7 @@ textarea{width:100%;font:16px/1.6 "Noto Sans KR",sans-serif;color:var(--ink);bac
 <section class="view band" id="v-teacher"><div class="wrap" id="tWrap"></div></section>
 
 <section class="view band" id="v-observer"><div class="wrap">
-  <div class="head"><h2>관찰자</h2><p class="lead">상담을 지켜보다가, 본 장면을 톡 눌러 표시하세요.</p></div>
+  <div class="head"><h2>관찰자</h2><p class="lead">상담을 지켜보다가, 체크리스트에 톡 눌러 표시하세요.</p></div>
   <div class="ocase"><b>지금 보는 CASE</b><div class="chips" id="oCase"></div></div>
   <div class="two">
     <div class="side">
@@ -223,7 +223,7 @@ textarea{width:100%;font:16px/1.6 "Noto Sans KR",sans-serif;color:var(--ink);bac
       </div>
     </div>
     <div class="side">
-      <div class="panel"><h3 style="margin-bottom:12px">본 장면</h3><div class="checks" id="checks"></div></div>
+      <div class="panel"><h3 style="margin-bottom:12px">체크리스트</h3><div class="checks" id="checks"></div></div>
       <div class="panel"><h3>비밀 미션 추리</h3><p class="note" style="margin:4px 0 12px">선생님 역할의 비밀 미션은 무엇이었을까요?</p><div class="chips" id="guess"></div></div>
       <div class="panel" style="display:grid;gap:12px">
         <label for="oQuote"><b>상담 소감</b></label><p class="note" style="margin-top:-6px">이번 상담을 하며 느낀 점을 자유롭게 적어 주세요.</p><textarea id="oQuote" placeholder="예: 선생님이 조언보다 질문을 먼저 하니까 학생 표정이 풀렸다"></textarea>
@@ -373,7 +373,7 @@ async function send(r){
   const d={name,role:{s:'학생',t:'선생님',o:'관찰자'}[r],case:c,day:new Date().toLocaleDateString('sv-SE'),updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
   if(r==='s'){if(!S.sText.trim()){toast('한 줄 적어 주세요');return}d.text=S.sText.trim()}
   if(r==='t'){if(!S.tText.trim()){toast('한 줄 적어 주세요');return}d.text=S.tText.trim();d.mission=S.tMission!=null?MISSIONS[S.tMission][0]:''}
-  if(r==='o'){const ck=CHECKS.map((_,i)=>i).filter(i=>S.checks[i]);if(!ck.length&&!S.quote.trim()){toast('본 장면을 표시하거나 소감을 적어 주세요');return}d.checks=ck;d.text=S.quote.trim();d.guess=S.guess!=null?MISSIONS[S.guess][0]:''}
+  if(r==='o'){const ck=CHECKS.map((_,i)=>i).filter(i=>S.checks[i]);if(!ck.length&&!S.quote.trim()){toast('체크리스트를 표시하거나 소감을 적어 주세요');return}d.checks=ck;d.text=S.quote.trim();d.guess=S.guess!=null?MISSIONS[S.guess][0]:''}
   if(!fdb){toast('서버에 연결하지 못했어요. 인터넷을 확인해 주세요');return}
   if(sending)return;sending=true;
   const key=r+c,prev=S.subs[key];
